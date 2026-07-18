@@ -1,0 +1,98 @@
+@model IEnumerable<DevicesManagement.Models.DeviceCategory>
+
+@{
+    ViewData["Title"] = "Device Categories";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="mb-1">Device Categories</h1>
+        <p class="text-muted mb-0">
+            Add, edit, delete, and view device categories.
+        </p>
+    </div>
+
+    <a asp-action="Create" class="btn btn-primary">
+        Create New Category
+    </a>
+</div>
+
+@if (TempData["SuccessMessage"] is string successMessage)
+{
+    <div class="alert alert-success alert-dismissible fade show"
+         role="alert">
+        @successMessage
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Close">
+        </button>
+    </div>
+}
+
+@if (TempData["ErrorMessage"] is string errorMessage)
+{
+    <div class="alert alert-danger alert-dismissible fade show"
+         role="alert">
+        @errorMessage
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Close">
+        </button>
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info" role="alert">
+        No device categories are available. Select
+        <strong>Create New Category</strong> to add the first category.
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th scope="col">Category Name</th>
+                    <th scope="col" class="text-end">Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var deviceCategory in Model)
+                {
+                    <tr>
+                        <td>
+                            @deviceCategory.CategoryName
+                        </td>
+
+                        <td class="text-end">
+                            <a asp-action="Edit"
+                               asp-route-id="@deviceCategory.Id"
+                               class="btn btn-sm btn-outline-primary">
+                                Edit
+                            </a>
+
+                            <a asp-action="Details"
+                               asp-route-id="@deviceCategory.Id"
+                               class="btn btn-sm btn-outline-secondary">
+                                Details
+                            </a>
+
+                            <a asp-action="Delete"
+                               asp-route-id="@deviceCategory.Id"
+                               class="btn btn-sm btn-outline-danger">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

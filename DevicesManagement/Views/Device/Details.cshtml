@@ -1,0 +1,63 @@
+@model DevicesManagement.Models.Device
+
+@{
+    ViewData["Title"] = "Device Details";
+
+    string statusClass = Model.Status switch
+    {
+        Device.InUseStatus => "bg-success",
+        Device.BrokenStatus => "bg-danger",
+        Device.UnderMaintenanceStatus => "bg-warning text-dark",
+        _ => "bg-secondary"
+    };
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7 col-md-9">
+        <div class="card shadow-sm">
+            <div class="card-header">
+                <h1 class="h4 mb-0">Device Details</h1>
+            </div>
+
+            <div class="card-body p-4">
+                <dl class="row mb-4">
+                    <dt class="col-sm-4">Device Name</dt>
+                    <dd class="col-sm-8">@Model.DeviceName</dd>
+
+                    <dt class="col-sm-4">Device Code</dt>
+                    <dd class="col-sm-8">@Model.DeviceCode</dd>
+
+                    <dt class="col-sm-4">Device Category</dt>
+                    <dd class="col-sm-8">
+                        @Model.DeviceCategory.CategoryName
+                    </dd>
+
+                    <dt class="col-sm-4">Status</dt>
+                    <dd class="col-sm-8">
+                        <span class="badge @statusClass">
+                            @Model.Status
+                        </span>
+                    </dd>
+
+                    <dt class="col-sm-4">Date of Entry</dt>
+                    <dd class="col-sm-8">
+                        @Model.DateOfEntry.ToString("dd/MM/yyyy")
+                    </dd>
+                </dl>
+
+                <div class="d-flex gap-2">
+                    <a asp-action="Edit"
+                       asp-route-id="@Model.Id"
+                       class="btn btn-primary">
+                        Edit Device
+                    </a>
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Back to List
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

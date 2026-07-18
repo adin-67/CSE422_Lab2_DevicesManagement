@@ -1,0 +1,134 @@
+@model DevicesManagement.Models.Device
+
+@{
+    ViewData["Title"] = "Create Device";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7 col-md-9">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h3 mb-2">Create Device</h1>
+
+                <p class="text-muted mb-4">
+                    Enter the information for the new device.
+                </p>
+
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="ModelOnly"
+                         class="alert alert-danger"
+                         role="alert">
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="DeviceName"
+                               class="form-label">
+                            Device Name
+                        </label>
+
+                        <input asp-for="DeviceName"
+                               class="form-control"
+                               placeholder="For example: Dell Latitude 5450"
+                               autocomplete="off"
+                               autofocus />
+
+                        <span asp-validation-for="DeviceName"
+                              class="text-danger">
+                        </span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="DeviceCode"
+                               class="form-label">
+                            Device Code
+                        </label>
+
+                        <input asp-for="DeviceCode"
+                               class="form-control"
+                               placeholder="For example: DEV-COM-001"
+                               autocomplete="off" />
+
+                        <span asp-validation-for="DeviceCode"
+                              class="text-danger">
+                        </span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="DeviceCategoryId"
+                               class="form-label">
+                            Device Category
+                        </label>
+
+                        <select asp-for="DeviceCategoryId"
+                                class="form-select"
+                                asp-items="ViewBag.DeviceCategoryId">
+                            <option value="">
+                                -- Select a category --
+                            </option>
+                        </select>
+
+                        <span asp-validation-for="DeviceCategoryId"
+                              class="text-danger">
+                        </span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Status"
+                               class="form-label">
+                            Status
+                        </label>
+
+                        <select asp-for="Status" class="form-select">
+                            <option value="">
+                                -- Select a status --
+                            </option>
+                            <option value="In use">In use</option>
+                            <option value="Broken">Broken</option>
+                            <option value="Under maintenance">
+                                Under maintenance
+                            </option>
+                        </select>
+
+                        <span asp-validation-for="Status"
+                              class="text-danger">
+                        </span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="DateOfEntry"
+                               class="form-label">
+                            Date of Entry
+                        </label>
+
+                        <input asp-for="DateOfEntry"
+                               type="date"
+                               class="form-control" />
+
+                        <span asp-validation-for="DateOfEntry"
+                              class="text-danger">
+                        </span>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit"
+                                class="btn btn-primary">
+                            Create Device
+                        </button>
+
+                        <a asp-action="Index"
+                           class="btn btn-outline-secondary">
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts
+{
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,207 @@
+@model IEnumerable<DevicesManagement.Models.Device>
+
+@{
+    ViewData["Title"] = "Devices";
+
+    string searchTerm =
+        ViewData["SearchTerm"] as string ?? string.Empty;
+
+    string selectedStatus =
+        ViewData["SelectedStatus"] as string ?? string.Empty;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="mb-1">Devices</h1>
+        <p class="text-muted mb-0">
+            Manage, search, and filter devices.
+        </p>
+    </div>
+
+    <a asp-action="Create" class="btn btn-primary">
+        Create New Device
+    </a>
+</div>
+
+@if (TempData["SuccessMessage"] is string successMessage)
+{
+    <div class="alert alert-success alert-dismissible fade show"
+         role="alert">
+        @successMessage
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Close">
+        </button>
+    </div>
+}
+
+@if (TempData["ErrorMessage"] is string errorMessage)
+{
+    <div class="alert alert-danger alert-dismissible fade show"
+         role="alert">
+        @errorMessage
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Close">
+        </button>
+    </div>
+}
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <form asp-action="Index" method="get">
+            <div class="row g-3 align-items-end">
+                <div class="col-lg-4 col-md-6">
+                    <label for="searchTerm" class="form-label">
+                        Search
+                    </label>
+
+                    <input id="searchTerm"
+                           name="searchTerm"
+                           value="@searchTerm"
+                           class="form-control"
+                           placeholder="Enter device name or code" />
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <label for="status" class="form-label">
+                        Status
+                    </label>
+
+                    <select id="status"
+                            name="status"
+                            class="form-select">
+                        <option value="">All statuses</option>
+
+                        <option value="@Device.InUseStatus"
+                                selected="@(selectedStatus == Device.InUseStatus
+                                                                    ? "selected"
+                                                                    : null)">
+                            @Device.InUseStatus
+                        </option>
+
+                        <option value="@Device.BrokenStatus"
+                                selected="@(selectedStatus == Device.BrokenStatus
+                                                                    ? "selected"
+                                                                    : null)">
+                            @Device.BrokenStatus
+                        </option>
+
+                        <option value="@Device.UnderMaintenanceStatus"
+                                selected="@(selectedStatus ==
+                                                                    Device.UnderMaintenanceStatus
+                                                                    ? "selected"
+                                                                    : null)">
+                            @Device.UnderMaintenanceStatus
+                        </option>
+                    </select>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <label for="categoryId" class="form-label">
+                        Category
+                    </label>
+
+                    <select id="categoryId"
+                            name="categoryId"
+                            class="form-select"
+                            asp-items="ViewBag.CategoryFilter">
+                        <option value="">All categories</option>
+                    </select>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                    <div class="d-flex gap-2">
+                        <button type="submit"
+                                class="btn btn-primary">
+                            Apply
+                        </button>
+
+                        <a asp-action="Index"
+                           class="btn btn-outline-secondary">
+                            Reset
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info" role="alert">
+        No devices match the current search and filter criteria.
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th scope="col">Device Name</th>
+                    <th scope="col">Device Code</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Date of Entry</th>
+                    <th scope="col" class="text-end">Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var device in Model)
+                {
+                    string statusClass = device.Status switch
+                    {
+                        Device.InUseStatus => "bg-success",
+                        Device.BrokenStatus => "bg-danger",
+                        Device.UnderMaintenanceStatus =>
+                            "bg-warning text-dark",
+                        _ => "bg-secondary"
+                    };
+
+                    <tr>
+                        <td>@device.DeviceName</td>
+                        <td>@device.DeviceCode</td>
+                        <td>@device.DeviceCategory.CategoryName</td>
+
+                        <td>
+                            <span class="badge @statusClass">
+                                @device.Status
+                            </span>
+                        </td>
+
+                        <td>
+                            @device.DateOfEntry.ToString("dd/MM/yyyy")
+                        </td>
+
+                        <td class="text-end">
+                            <a asp-action="Edit"
+                               asp-route-id="@device.Id"
+                               class="btn btn-sm btn-outline-primary">
+                                Edit
+                            </a>
+
+                            <a asp-action="Details"
+                               asp-route-id="@device.Id"
+                               class="btn btn-sm btn-outline-secondary">
+                                Details
+                            </a>
+
+                            <a asp-action="Delete"
+                               asp-route-id="@device.Id"
+                               class="btn btn-sm btn-outline-danger">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
